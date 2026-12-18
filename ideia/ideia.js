@@ -1,3 +1,5 @@
+import('./roteiro.js');
+
 const track = document.querySelector('#brand-track');
 const controls = document.querySelector('.brand-navigation');
 const [previous, next] = controls.querySelectorAll('button');

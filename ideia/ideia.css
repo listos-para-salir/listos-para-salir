@@ -147,9 +147,132 @@ header .nav { display: none; gap: clamp(12px, 1.35vw, 22px); }
 .portrait { width: min(100%, 340px); border-radius: 26px 5px; }
 .offer-box .price { display: block; margin-block: 8px; font-size: 2rem; font-weight: 700; }
 .offer-box .cta { margin-block: 12px; }
-.example { margin-top: 18px; }
-.example summary { cursor: pointer; font-weight: 700; text-decoration: underline; }
-.example p { margin: 9px 0; }
+.example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 22px auto 0;
+  padding: 12px 18px;
+  border: 3px solid var(--emerald);
+  border-radius: 24px;
+  background: transparent;
+  color: var(--emerald);
+  box-shadow: 0 3px 8px rgb(0 107 81 / 15%);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.example:hover { box-shadow: 0 4px 10px rgb(0 107 81 / 24%); }
+.example:focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; }
+.example svg { flex: none; width: 22px; height: 22px; }
+html:has(#roteiro-exemplo[open]) { overflow: hidden; }
+#roteiro-exemplo {
+  position: fixed;
+  inset: 20px;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  scroll-padding-top: 68px;
+  border: 1px solid #ffffffb3;
+  border-radius: 20px;
+  box-shadow: 0 18px 80px #082d366e;
+  color: #132e34;
+  background: rgb(248 252 247 / 92%);
+}
+#roteiro-exemplo::backdrop {
+  background: rgb(18 52 52 / 46%);
+  backdrop-filter: blur(10px);
+}
+.roteiro-barra {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px clamp(12px, 3vw, 36px);
+  border-bottom: 1px solid #bcd4c5;
+  background: rgb(244 250 243 / 94%);
+  backdrop-filter: blur(12px);
+  font-weight: 700;
+}
+.roteiro-barra button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #dceee2;
+  color: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.roteiro-conteudo { max-width: 1020px; margin: auto; padding: clamp(14px, 4vw, 48px); }
+.roteiro-conteudo :is(h2, h3, h4) { line-height: 1.15; }
+.roteiro-capa { display: grid; gap: 16px; align-items: center; }
+.roteiro-capa h2 { font-size: clamp(1.75rem, 5vw, 3.4rem); }
+.roteiro-conteudo figure { margin: 0; }
+.roteiro-conteudo figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.roteiro-conteudo figcaption { font-size: .75rem; }
+.roteiro-conteudo a:not(.cta) { text-decoration: underline; text-underline-offset: 3px; }
+.roteiro-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 8px;
+  margin-block: 20px;
+}
+.roteiro-resumo > div, .roteiro-parada, .roteiro-oferta {
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #cbddd1;
+  border-radius: 12px;
+  background: #ffffffa6;
+}
+.roteiro-conteudo dt { font-weight: 700; }
+.roteiro-conteudo dd { margin: 0; }
+.roteiro-mapa { max-width: 700px; margin-inline: auto; }
+.roteiro-mapa-grafico { margin-block: 10px 4px; border-radius: 12px; overflow: hidden; background: #d9ebdf; }
+.roteiro-mapa-grafico svg { width: 100%; height: auto; display: block; }
+.roteiro-mapa-grafico polyline { fill: none; stroke: #08654f; stroke-width: 3; stroke-dasharray: 4 4; }
+.roteiro-mapa-grafico line { stroke: #08654f; stroke-width: 1.5; }
+.roteiro-mapa-grafico circle { fill: #0e5947; stroke: white; stroke-width: 1.5; }
+.roteiro-mapa-grafico a:is(:hover, :focus-visible) circle { fill: #9b3829; }
+.roteiro-mapa-grafico text {
+  fill: white;
+  font: bold 11px sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.roteiro-periodo, .roteiro-oferta { margin-top: clamp(24px, 5vw, 50px); }
+.roteiro-parada { display: grid; gap: 8px; margin-top: 10px; border-left: 4px solid #14785c; }
+.roteiro-parada:focus { outline: 2px solid #14785c; }
+.roteiro-parada h4 span { display: block; margin-bottom: 4px; font-size: .88rem; color: #14634e; }
+.roteiro-tags, .roteiro-links { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.roteiro-tags span {
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #dfeee3;
+  font-size: .75rem;
+  text-transform: uppercase;
+}
+.roteiro-dica { padding: 8px 12px; border-radius: 6px; background: #faf0db; }
+.roteiro-parada figure { max-width: 440px; }
+.roteiro-despesas > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #cbddd1; }
+.roteiro-despesas dd { white-space: nowrap; }
+.roteiro-oferta { display: grid; gap: 12px; justify-items: start; }
+@media (min-width: 740px) {
+  .roteiro-capa { grid-template-columns: 1fr 1fr; }
+}
 .brand-carousel { position: relative; width: 100%; }
 .brand-navigation {
   position: absolute;
