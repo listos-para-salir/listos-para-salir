@@ -10,7 +10,7 @@ language.addEventListener('keydown', event => {
     language.querySelector('summary').focus();
   }
 });
-const links = document.querySelectorAll('header .nav, header .socials');
+const links = document.querySelectorAll('header .nav, header .right > :is(.socials, .menu-commercial)');
 const desktop = matchMedia('(min-width: 1100px)');
 
 function layoutMenu() {
