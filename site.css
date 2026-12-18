@@ -1,0 +1,186 @@
+#audiencia[hidden] { display: none; }
+#planifica.trip-preview { border-top: 0; }
+.footer-direct .footer-phone:is(:hover, :focus-visible) {
+  background: #d4f6e0;
+  color: #075737;
+  box-shadow: 0 0 0 7px #d4f6e0;
+  border-radius: 8px;
+}
+
+.language-picker { position: relative; }
+.language-picker summary { cursor: pointer; }
+.language-picker summary::-webkit-details-marker { display: none; }
+.language-picker summary::after { content: "▾"; }
+.language-picker a {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 6px);
+  background: white;
+  box-shadow: 0 5px 18px #122b3026;
+}
+
+html:has(#video-player[open]) { overflow: hidden; }
+#video-player {
+  margin: auto;
+  width: min(94vw, 960px, calc((95dvh - 48px) * 16 / 9));
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  background: #122b30;
+}
+#video-player::backdrop { background: #102a2dda; }
+#video-player div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+}
+#video-player a { color: inherit; text-decoration: underline; }
+#video-player button {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
+#video-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: none; }
+
+header .right { gap: 8px; }
+.menu-toggle, .menu-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.menu-toggle svg, .menu-close svg {
+  width: 25px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.menu-toggle:hover, .menu-close:hover { background: #e3eee7; }
+html:has(#menu[open]) { overflow: hidden; }
+#menu {
+  inset: 0 0 0 auto;
+  margin: 0;
+  border: none;
+  width: 75vw;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 12px clamp(18px, 6vw, 48px) 32px;
+  background: var(--bg);
+  overscroll-behavior: contain;
+}
+#menu::backdrop {
+  background: rgb(18 62 51 / 38%);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+.menu-close { margin: 0 -8px 20px auto; }
+#menu .nav { display: grid; gap: 0; }
+#menu .nav a {
+  padding: 15px 0;
+  font-size: clamp(1.06rem, 4.6vw, 1.4rem);
+  font-weight: 700;
+}
+#menu .socials {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 18px;
+  gap: 12px;
+}
+#menu .socials a { width: 44px; height: 44px; }
+
+.project {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 10px 0;
+  padding: 16px 0;
+  min-height: clamp(190px, 52vw, 410px);
+}
+.project .project-visual {
+  position: relative;
+  grid-row: 1 / 3;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px 18px;
+}
+.project .project-visual img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Recorta apenas as faixas das capas 4:3 do YouTube. */
+.project .project-visual:is(.portillo, .atacama, .ibirapuera) img {
+  height: 133.34%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.project-visual.gastronomia { background: #653d30; }
+.project .project-visual:is(.gastronomia, .bienestar) img {
+  object-fit: contain;
+  padding: 14%;
+}
+.project > :not(.project-visual) {
+  grid-column: 2;
+  margin-left: clamp(12px, 4vw, 44px);
+  justify-self: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.project .project-text { align-self: end; }
+.project h3 { font-size: clamp(1.05rem, 4vw, 1.9rem); line-height: 1.12; }
+.project > :is(.play, details) { align-self: start; }
+.project .play {
+  white-space: normal;
+  line-height: 1.25;
+  background: var(--ink);
+  color: white;
+  border: 0;
+  padding: 8px clamp(8px, 2vw, 18px);
+}
+.project .play:hover { background: var(--emerald); }
+.project .play svg { flex: none; }
+#alojamientos .hotel-featured {
+  grid-template-columns: 50% minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 32px);
+}
+#alojamientos .hotel-featured-image { max-height: 380px; }
+
+/* Com zoom inicial de 1,12, 8vw deslocam a foto em 35px a 390px. */
+.approved-photo img { object-position: calc(47% + 8vw) center; }
+@media (min-width: 661px) {
+  .approved-photo img { width: 123%; object-position: 53% 65%; }
+}
+@media (min-width: 851px) {
+  .approved-photo img { width: 132.375%; }
+}
+
+@media (min-width: 1100px) {
+  .menu-toggle { display: none; }
+  header .right { gap: 16px; }
+  header .nav { display: flex; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  #menu[open] { animation: enter-menu .25s ease-out; }
+  .approved-photo img {
+    transform: translateY(var(--parallax, 0px)) scale(var(--zoom, 1.12));
+    will-change: transform;
+  }
+}
+@keyframes enter-menu {
+  from { transform: translateX(100%); }
+}
