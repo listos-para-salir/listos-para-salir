@@ -1,4 +1,5 @@
 #audiencia[hidden] { display: none; }
+#sobre-mi { margin-top: 0; }
 #planifica.trip-preview { border-top: 0; }
 .footer-direct .footer-phone:is(:hover, :focus-visible) {
   background: #d4f6e0;
@@ -49,6 +50,14 @@ html:has(#video-player[open]) { overflow: hidden; }
 }
 #video-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: none; }
 
+header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--bg);
+}
+html { scroll-padding-top: var(--header-height, 68px); }
+main [id], #planifica.trip-preview, footer[id] { scroll-margin-top: 0; }
 header .right { gap: 8px; }
 .menu-toggle, .menu-close {
   display: grid;
@@ -153,6 +162,14 @@ html:has(#menu[open]) { overflow: hidden; }
 }
 .project .play:hover { background: var(--emerald); }
 .project .play svg { flex: none; }
+#alojamientos { margin-bottom: 0; }
+#alojamientos .hotel-details { margin-left: 0; }
+#alojamientos .hotel-toggle {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+  text-align: center;
+}
 #alojamientos .hotel-featured {
   grid-template-columns: 50% minmax(0, 1fr);
   gap: clamp(12px, 3vw, 32px);
@@ -161,8 +178,8 @@ html:has(#menu[open]) { overflow: hidden; }
 
 /* Com zoom inicial de 1,12, 8vw deslocam a foto em 35px a 390px. */
 .approved-photo img { object-position: calc(47% + 8vw) center; }
-@media (min-width: 661px) {
-  .approved-photo img { width: 123%; object-position: 53% 65%; }
+@media (min-width: 661px) and (max-width: 850px) {
+  .approved-photo img { width: 123%; bottom: -8%; object-position: 53% 65%; }
 }
 @media (min-width: 851px) {
   .approved-photo img { width: 132.375%; }
@@ -177,9 +194,20 @@ html:has(#menu[open]) { overflow: hidden; }
   html { scroll-behavior: smooth; }
   #menu[open] { animation: enter-menu .25s ease-out; }
   .approved-photo img {
-    transform: translateY(var(--parallax, 0px)) scale(var(--zoom, 1.12));
+    transform: translate3d(0, 0, 0) scale(1.12);
     will-change: transform;
   }
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0px 100px) {
+    .approved-photo img {
+      animation: banner-scroll 1ms linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--banner-end);
+    }
+  }
+}
+@keyframes banner-scroll {
+  from { transform: translate3d(0, 0, 0) scale(1.12); }
+  to { transform: translate3d(0, var(--banner-shift), 0) scale(1); }
 }
 @keyframes enter-menu {
   from { transform: translateX(100%); }

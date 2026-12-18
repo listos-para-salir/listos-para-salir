@@ -62,25 +62,45 @@ player.addEventListener('close', () => video.removeAttribute('src'));
 const hero = document.querySelector('.approved-hero');
 const photo = hero.querySelector('img');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-let frame;
+const nativeScroll = CSS.supports('(animation-timeline: scroll(root)) and (animation-range: 0px 100px)');
+let bannerEnd;
+let bannerShift;
+
+// Safari sem scroll timelines: atualiza só a transformação, sem medir o layout.
 function updatePhoto() {
-  frame = null;
-  const { top, bottom } = hero.getBoundingClientRect();
-  if (bottom > 0) {
-    const scroll = Math.max(0, window.scrollY);
-    const progress = scroll / (scroll + bottom);
-    // Use the extra crop above the photo until the hero reaches the viewport top.
-    const headerHeight = top + scroll;
-    const offset = 24 * Math.min(1, scroll / Math.max(1, headerHeight))
-      + Math.max(0, -top) * 0.55;
-    photo.style.setProperty('--parallax', `${offset}px`);
-    photo.style.setProperty('--zoom', 1.12 - 0.12 * progress);
+  const progress = Math.min(1, Math.max(0, window.scrollY / bannerEnd));
+  photo.style.transform = `translate3d(0, ${bannerShift * progress}px, 0) scale(${1.12 - 0.12 * progress})`;
+}
+
+function measureBanner() {
+  const start = hero.offsetTop;
+  document.documentElement.style.setProperty('--header-height', `${start}px`);
+  const height = hero.offsetHeight;
+  bannerEnd = start + height;
+  // Até o cabeçalho sair da tela, use apenas a margem criada pelo zoom.
+  bannerShift = Math.min(bannerEnd * 0.4, 0.055 * height * height / Math.max(1, start));
+  if (nativeScroll) {
+    photo.style.setProperty('--banner-end', `${bannerEnd}px`);
+    photo.style.setProperty('--banner-shift', `${bannerShift}px`);
+  } else if (motion.matches) {
+    updatePhoto();
   }
 }
-function schedulePhoto() {
-  if (motion.matches && !frame) frame = requestAnimationFrame(updatePhoto);
+
+const bannerObserver = new ResizeObserver(measureBanner);
+bannerObserver.observe(document.querySelector('header'));
+bannerObserver.observe(hero);
+measureBanner();
+if (!nativeScroll) {
+  function syncMotion() {
+    if (motion.matches) {
+      window.addEventListener('scroll', updatePhoto, { passive: true });
+      updatePhoto();
+    } else {
+      window.removeEventListener('scroll', updatePhoto);
+      photo.style.removeProperty('transform');
+    }
+  }
+  motion.addEventListener('change', syncMotion);
+  syncMotion();
 }
-window.addEventListener('scroll', schedulePhoto, { passive: true });
-window.addEventListener('resize', schedulePhoto);
-motion.addEventListener('change', schedulePhoto);
-schedulePhoto();
