@@ -62,6 +62,58 @@ player.addEventListener('close', () => video.removeAttribute('src'));
 const hero = document.querySelector('.approved-hero');
 const photo = hero.querySelector('img');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+
+// Aproximação suave, seguida de um pequeno retorno até a seção.
+const header = document.querySelector('header');
+let menuFrame;
+function stopMenuScroll() {
+  cancelAnimationFrame(menuFrame);
+}
+for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) {
+  window.addEventListener(event, stopMenuScroll, { passive: true });
+}
+motion.addEventListener('change', stopMenuScroll);
+
+function ease(t) {
+  return (1 - Math.cos(Math.PI * t)) / 2;
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('header .nav a, #menu .nav a, header .logo');
+  if (!link?.hash || !motion.matches || event.defaultPrevented ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const target = document.querySelector(link.hash);
+  if (!target) return;
+
+  event.preventDefault();
+  stopMenuScroll();
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  const start = window.scrollY;
+  const limit = document.documentElement.scrollHeight - window.innerHeight;
+  const destination = Math.max(0, Math.min(limit,
+    start + target.getBoundingClientRect().top - header.offsetHeight));
+  const distance = destination - start;
+  const overshoot = Math.sign(distance) * Math.min(8, Math.abs(distance) * 0.04);
+  const peak = Math.max(0, Math.min(limit, destination + overshoot));
+  const duration = Math.min(2600, 1100 + Math.abs(distance) * 0.38);
+  const settle = peak === destination ? 0 : 480;
+  const started = performance.now();
+
+  function move(now) {
+    const elapsed = Math.max(0, now - started);
+    const done = elapsed >= duration + settle;
+    let top = destination;
+    if (elapsed < duration) {
+      top = start + (peak - start) * ease(elapsed / duration);
+    } else if (!done) {
+      top = peak + (destination - peak) * ease((elapsed - duration) / settle);
+    }
+    window.scrollTo({ top, behavior: 'instant' });
+    if (!done) menuFrame = requestAnimationFrame(move);
+  }
+  menuFrame = requestAnimationFrame(move);
+});
+
 const nativeScroll = CSS.supports('(animation-timeline: scroll(root)) and (animation-range: 0px 100px)');
 let bannerEnd;
 let bannerShift;
@@ -88,7 +140,7 @@ function measureBanner() {
 }
 
 const bannerObserver = new ResizeObserver(measureBanner);
-bannerObserver.observe(document.querySelector('header'));
+bannerObserver.observe(header);
 bannerObserver.observe(hero);
 measureBanner();
 if (!nativeScroll) {
