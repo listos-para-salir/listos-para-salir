@@ -93,10 +93,10 @@ document.addEventListener('click', event => {
   const destination = Math.max(0, Math.min(limit,
     start + target.getBoundingClientRect().top - header.offsetHeight));
   const distance = destination - start;
-  const overshoot = Math.sign(distance) * Math.min(8, Math.abs(distance) * 0.04);
+  const overshoot = Math.sign(distance) * Math.min(28, Math.abs(distance) * 0.06);
   const peak = Math.max(0, Math.min(limit, destination + overshoot));
-  const duration = Math.min(2600, 1100 + Math.abs(distance) * 0.38);
-  const settle = peak === destination ? 0 : 480;
+  const duration = Math.min(3600, 1550 + Math.abs(distance) * 0.52);
+  const settle = peak === destination ? 0 : 850;
   const started = performance.now();
 
   function move(now) {
